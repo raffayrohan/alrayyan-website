@@ -61,32 +61,20 @@
     els.forEach(function (el) { el.classList.add("vis"); });
   }
 
-  /* 5) Count-up counters in the trust strip */
-  var counters = document.querySelectorAll("[data-count]");
-  function runCounter(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    var suffix = el.getAttribute("data-suffix") || "";
-    if (reduced || !("requestAnimationFrame" in window)) { el.textContent = target + suffix; return; }
-    var dur = 1300, t0 = null;
-    function tick(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min((ts - t0) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
+  /* 5) Trust-strip stats: pop-in reveal ONLY. The numbers are real text in the
+     HTML and are never rewritten by JS — a numeric count-up made Google index
+     "0" values when its renderer snapshotted the first animation frame. */
+  var counters = document.querySelectorAll(".statnum");
   if (counters.length) {
     if ("IntersectionObserver" in window && !reduced) {
       var cio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); }
+          if (e.isIntersecting) { e.target.classList.add("counted"); cio.unobserve(e.target); }
         });
       }, { threshold: 0.4 });
       counters.forEach(function (el) { cio.observe(el); });
     } else {
-      counters.forEach(runCounter);
+      counters.forEach(function (el) { el.classList.add("counted"); });
     }
   }
 
