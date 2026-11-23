@@ -371,5 +371,4 @@ section.dark .rev-when{color:var(--muted-l)}
 
 /* Trust-strip stat pop (transform/opacity only; numbers are static real text) */
 @keyframes statpop{0%{transform:scale(.55);opacity:.15}60%{transform:scale(1.13);opacity:1}100%{transform:scale(1);opacity:1}}
-.tstat b{display:inline-block}
 .tstat b.counted{animation:statpop .7s cubic-bezier(.2,.7,.3,1) both}
